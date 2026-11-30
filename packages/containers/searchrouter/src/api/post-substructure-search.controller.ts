@@ -1,5 +1,11 @@
-import pkg from '@chemistry/molecule';
-const { Molecule } = pkg;
+import { Molecule as BaseMolecule } from '@chemistry/molecule';
+
+// @chemistry/molecule 3.6 is ESM-only and dropped these members from its types.
+interface SearchMolecule {
+  load(data: unknown): void;
+  isSutableForSearch(): string | null;
+}
+const Molecule = BaseMolecule as unknown as new () => SearchMolecule;
 import * as Sentry from '@sentry/node';
 import type { NextFunction, Request, Response } from 'express';
 import { ObjectId } from 'mongodb';

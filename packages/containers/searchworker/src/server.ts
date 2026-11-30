@@ -1,7 +1,25 @@
 import * as Sentry from '@sentry/node';
 import { Worker } from 'bullmq';
-import pkg from '@chemistry/molecule';
-const { Matcher, Molecule } = pkg;
+import * as moleculePkg from '@chemistry/molecule';
+
+// @chemistry/molecule 3.6 is ESM-only and dropped these members from its types.
+interface SearchMolecule {
+  load(data: unknown): void;
+  getAtomsStatistic(): unknown;
+  sortAtomsByCODStatistics(): void;
+  destroy(): void;
+}
+interface MoleculeMatcher {
+  canMatchByElements(fragment: JMol): boolean;
+  getFirstMatch(molecule: SearchMolecule): unknown;
+}
+const { Matcher, Molecule } = moleculePkg as unknown as {
+  Matcher: new (molecule: SearchMolecule) => MoleculeMatcher;
+  Molecule: {
+    new (): SearchMolecule;
+    filterTargetBasedOnQuery(fragment: JMol, stats: unknown): JMol;
+  };
+};
 import type { Db, Document, Filter, WithId } from 'mongodb';
 
 interface JMol {

@@ -1,5 +1,11 @@
-import pkg from '@chemistry/molecule';
-const { Molecule } = pkg;
+import { Molecule as BaseMolecule } from '@chemistry/molecule';
+
+// @chemistry/molecule 3.6 is ESM-only and dropped these members from its types.
+interface FingerprintMolecule {
+  load(data: unknown): void;
+  getFingerPrintsPacked(): number[];
+}
+const Molecule = BaseMolecule as unknown as new () => FingerprintMolecule;
 import type { IFingerprintModel } from '../models/index.js';
 
 export function prepareChunksForSearch(

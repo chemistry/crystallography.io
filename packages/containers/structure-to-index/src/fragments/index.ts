@@ -1,8 +1,14 @@
 import { createRequire } from 'node:module';
 import type { Collection, Db, Document, Filter, WithId } from 'mongodb';
 import type { AppContext } from '../app.js';
-import pkg from '@chemistry/molecule';
-const { Molecule } = pkg;
+import { Molecule as BaseMolecule } from '@chemistry/molecule';
+
+// @chemistry/molecule 3.6 is ESM-only and dropped these members from its types.
+interface FingerprintMolecule {
+  load(data: unknown): void;
+  getFingerPrintsPacked(): number[];
+}
+const Molecule = BaseMolecule as unknown as new () => FingerprintMolecule;
 
 const require = createRequire(import.meta.url);
 const { Molecule3D } = require('@chemistry/molecule3d/dist/molecule3d.js');

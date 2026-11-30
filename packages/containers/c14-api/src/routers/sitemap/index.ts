@@ -112,7 +112,8 @@ export const getSitemapRouters = ({ db }: { db: Db }) => {
 
   router.get('/sitemap/sitemap_s.xml', getStaticSiteMap({ db }));
 
-  router.get('/sitemap/sitemap([0-9]+).xml', getStructuresList({ db }));
+  // Express 5 (path-to-regexp v8) no longer accepts inline regex in string paths.
+  router.get(/^\/sitemap\/sitemap([0-9]+)\.xml$/, getStructuresList({ db }));
 
   return router;
 };
