@@ -35,18 +35,18 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@types/node": "^22.20.7",
+    "@types/node": "^26.6.11",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-playwright": "^2.12.2",
     "eslint-plugin-prettier": "^5.5.7",
     "nodemon": "^3.1.0",
     "prettier": "^3.10.1",
-    "rimraf": "^5.0.0",
+    "rimraf": "^6.1.4",
     "supertest": "^7.3.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   }
 }
