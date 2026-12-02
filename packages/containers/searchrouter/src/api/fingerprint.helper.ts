@@ -1,5 +1,7 @@
-import pkg from '@chemistry/molecule';
-const { Molecule } = pkg;
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+const require = createRequire(import.meta.url);
+const { Molecule } = require(fileURLToPath(import.meta.resolve('@chemistry/molecule')));
 import type { IFingerprintModel } from '../models/index.js';
 
 export function prepareChunksForSearch(

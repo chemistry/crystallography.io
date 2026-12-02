@@ -1,10 +1,10 @@
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import type { Collection, Db, Document, Filter, WithId } from 'mongodb';
 import type { AppContext } from '../app.js';
-import pkg from '@chemistry/molecule';
-const { Molecule } = pkg;
 
 const require = createRequire(import.meta.url);
+const { Molecule } = require(fileURLToPath(import.meta.resolve('@chemistry/molecule')));
 const { Molecule3D } = require('@chemistry/molecule3d/dist/molecule3d.js');
 
 const BLACK_LIST = [2003119, 2000129, 2105953, 4323098, 4323099];

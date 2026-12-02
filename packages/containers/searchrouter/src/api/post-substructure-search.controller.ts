@@ -1,5 +1,7 @@
-import pkg from '@chemistry/molecule';
-const { Molecule } = pkg;
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+const require = createRequire(import.meta.url);
+const { Molecule } = require(fileURLToPath(import.meta.resolve('@chemistry/molecule')));
 import * as Sentry from '@sentry/node';
 import type { NextFunction, Request, Response } from 'express';
 import { ObjectId } from 'mongodb';

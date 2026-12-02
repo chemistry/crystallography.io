@@ -1,7 +1,9 @@
 import * as Sentry from '@sentry/node';
 import { Worker } from 'bullmq';
-import pkg from '@chemistry/molecule';
-const { Matcher, Molecule } = pkg;
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+const require = createRequire(import.meta.url);
+const { Matcher, Molecule } = require(fileURLToPath(import.meta.resolve('@chemistry/molecule')));
 import type { Db, Document, Filter, WithId } from 'mongodb';
 
 interface JMol {

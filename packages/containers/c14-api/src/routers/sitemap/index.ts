@@ -112,7 +112,7 @@ export const getSitemapRouters = ({ db }: { db: Db }) => {
 
   router.get('/sitemap/sitemap_s.xml', getStaticSiteMap({ db }));
 
-  router.get('/sitemap/sitemap([0-9]+).xml', getStructuresList({ db }));
+  router.get(/^\/sitemap\/sitemap([0-9]+)\.xml\/?$/i, getStructuresList({ db }));
 
   return router;
 };

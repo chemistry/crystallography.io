@@ -32,7 +32,7 @@ async function processGetFn({
   next: NextFunction;
   config: AppConfig;
 }) {
-  const { searchId } = req.params;
+  const searchId = String(req.params.searchId);
   const { db } = config;
   const page = parseInt(String(req.query.page || 1), 10);
 
