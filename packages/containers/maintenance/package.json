@@ -21,7 +21,6 @@
     "shelljs": "^0.10.0"
   },
   "devDependencies": {
-    "@types/node-cron": "^3.0.0",
     "@types/shelljs": "^0.10.0",
     "typescript": "^6.0.3"
   }
