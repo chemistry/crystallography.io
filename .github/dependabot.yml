@@ -14,6 +14,9 @@ updates:
     ignore:
       - dependency-name: 'typescript'
         update-types: ['version-update:semver-major']
+      # @chemistry/molecule 2.4.0 and later dropped the substructure search engine that the search containers use; the repo stays on ^1.6.3.
+      - dependency-name: '@chemistry/molecule'
+        versions: ['>=2.0.0']
 
   - package-ecosystem: 'github-actions'
     directory: '/'
