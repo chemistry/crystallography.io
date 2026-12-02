@@ -9,7 +9,7 @@ export const getCifDataRouter = () => {
   const router = Router();
 
   router.get('/:id', async (req: Request, res: Response) => {
-    const fileId = req.params.id || '';
+    const fileId = String(req.params.id || '');
     const file = DATA_DIRECTORY + '/cif/' + normName(fileId);
 
     fs.stat(file, (err) => {

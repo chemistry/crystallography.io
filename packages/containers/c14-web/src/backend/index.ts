@@ -80,7 +80,7 @@ console.time('App Start');
     const { app } = await startApplication(context);
 
     await new Promise<void>((resolve) => {
-      app.listen(PORT, '0.0.0.0', resolve);
+      app.listen(PORT, '0.0.0.0', () => resolve());
     });
 
     logger.trace(`Application Started on port: ${PORT}`);

@@ -106,7 +106,7 @@ export const getAuthorRouter = ({ db }: { db: Db }) => {
   });
 
   router.get('/:name', async (req: Request, res: Response) => {
-    const authorName = req.params.name;
+    const authorName = String(req.params.name);
     const page = req.query.page ? Number(req.query.page) : 1;
 
     const validationRes = authorItemSchema.safeParse({
