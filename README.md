@@ -62,6 +62,7 @@ Fully automated via GitHub Actions — no manual SSH required.
 | `ci.yml`            | Every push              | Build + lint + test                     |
 | `pr-validation.yml` | PR to master            | CI + Docker build validation            |
 | `deploy.yml`        | Push to master / manual | Build images → deploy to Docker Swarm   |
+| `factory-pr-review.yml` | PR opened / updated | Ask the code factory for a review |
 | `sync-cod.yml`      | Manual / weekly cron    | Rsync CIF files from COD                |
 | `seed-import.yml`   | Manual                  | Queue CIF files for initial data import |
 | `server-status.yml` | Manual                  | Check services and resources            |
