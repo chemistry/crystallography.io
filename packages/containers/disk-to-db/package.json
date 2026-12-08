@@ -14,15 +14,15 @@
     "start": "node dist/index.js"
   },
   "dependencies": {
-    "@agentage/observability": "^0.21.0",
+    "@agentage/observability": "^1.6.3",
     "@chemistry/cif-2-json": "file:vendor/chemistry-cif-2-json-0.0.18.tgz",
-    "@sentry/node": "^10.78.0",
-    "amqplib": "^0.10.0",
-    "mongodb": "^6.22.0",
+    "@sentry/node": "^11.23.0",
+    "amqplib": "^2.4.3",
+    "mongodb": "^7.10.0",
     "shelljs": "^0.10.0"
   },
   "devDependencies": {
-    "@types/amqplib": "^0.10.0",
+    "@types/amqplib": "^2.2.1",
     "@types/shelljs": "^0.10.0",
     "typescript": "^6.0.3"
   }
