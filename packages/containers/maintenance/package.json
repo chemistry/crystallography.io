@@ -14,14 +14,14 @@
     "start": "node dist/index.js"
   },
   "dependencies": {
-    "@agentage/observability": "^0.21.0",
-    "@sentry/node": "^10.78.0",
-    "mongodb": "^6.22.0",
-    "node-cron": "^3.0.0",
+    "@agentage/observability": "^1.6.3",
+    "@sentry/node": "^11.24.0",
+    "mongodb": "^7.10.0",
+    "node-cron": "^4.6.0",
     "shelljs": "^0.10.0"
   },
   "devDependencies": {
-    "@types/node-cron": "^3.0.0",
+    "@types/node-cron": "^4.6.0",
     "@types/shelljs": "^0.10.0",
     "typescript": "^6.0.3"
   }
